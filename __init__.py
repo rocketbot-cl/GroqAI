@@ -17,7 +17,6 @@ Para instalar el SDK:
 
 import os
 import sys
-from httpx import Timeout
 
 base_path = tmp_global_obj["basepath"]  # type: ignore
 cur_path = base_path + 'modules' + os.sep + \
@@ -41,9 +40,9 @@ from ocr_document import process_file as process_image  # type: ignore
 from generate_text import generate_text  # type: ignore
 from get_models import get_models  # type: ignore
 from conect_groq import connect_to_groq  # type: ignore
+from groq_client import DEFAULT_TIMEOUT, DEFAULT_CONNECT_TIMEOUT # type: ignore
+from httpx import Timeout
 
-DEFAULT_TIMEOUT = 60.0          # Grok default timeout.
-DEFAULT_CONNECT_TIMEOUT = 5.0   # Grok default connection timeout
 
 def to_seconds(timeout_value, default):
     timeout = default
