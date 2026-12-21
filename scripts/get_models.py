@@ -1,14 +1,15 @@
-from groq_client import get_client  # Import function to get client
+from groq_client import get_client, TIMEOUT  # Import function to get client and default timeout
 import traceback  # For capturing error traces
 
 
-def get_models(result_var, SetVar, PrintException):
+def get_models(result_var, SetVar, PrintException, timeout=TIMEOUT):
     """
     Obtiene la lista de modelos disponibles usando el cliente global de Groq.
 
     :param result_var: Nombre de la variable para almacenar la lista de modelos.
     :param SetVar: Función para establecer variables en Rocketbot.
     :param PrintException: Función para imprimir excepciones en Rocketbot.
+    :param timeout: Tiempo de timeout para los request hacia Grok.
     """
     try:
         print("\n=== Getting list of Groq AI models ===")
@@ -25,7 +26,7 @@ def get_models(result_var, SetVar, PrintException):
 
         print("Getting available models...")
         # Obtener la lista de modelos
-        response = client.models.list()
+        response = client.models.list(timeout=timeout)
 
         # Extraer los IDs de los modelos
         model_ids = [model.id for model in response.data]

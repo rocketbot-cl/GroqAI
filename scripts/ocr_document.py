@@ -1,4 +1,4 @@
-from groq_client import get_client  # Importar la función para obtener el cliente
+from groq_client import get_client, TIMEOUT  # Import function to get client and default timeout
 import base64
 import traceback
 import mimetypes  # Importar mimetypes para detectar el tipo de archivo
@@ -13,7 +13,7 @@ import os.path
 # Add after other constants at the top
 SUPPORTED_IMAGE_FORMATS = ['jpeg', 'jpg', 'png', 'gif', 'webp', 'bmp']
 
-def is_valid_url(url):
+def is_valid_url(url, timeout):
     """
     Validate if a URL is accessible and is a valid image or PDF.
 
@@ -21,7 +21,10 @@ def is_valid_url(url):
     :return: tuple (is_valid, is_pdf, error_message)
     """
     try:
-        response = requests.head(url)
+        connect_timeout = timeout.connect
+        read_timeout = timeout.read
+
+        response = requests.head(url, timeout=(connect_timeout, read_timeout))
         
         # Check content type
         content_type = response.headers.get('content-type', '').lower()
@@ -158,7 +161,7 @@ def validate_image_file(file_path):
     except Exception as e:
         return False, f"ERROR validating image file: {str(e)}"
 
-def process_file(model, file_path, result_var, message=None, temperature=0.7, SetVar=None, PrintException=None):
+def process_file(model, file_path, result_var, message=None, temperature=0.7, SetVar=None, PrintException=None, timeout=TIMEOUT):
 
     """Process an image file using Groq AI's vision model.
     
@@ -168,6 +171,7 @@ def process_file(model, file_path, result_var, message=None, temperature=0.7, Se
         result_var (str): Variable name to store the result
         temperature (float): Temperature for generation (default 0.7)
         message (str): Message/prompt for the model
+        :param timeout: Tiempo de timeout para los request hacia Grok.
     """
     try:
         print("\n=== Processing image with Groq AI ===")
@@ -197,7 +201,7 @@ def process_file(model, file_path, result_var, message=None, temperature=0.7, Se
         # Preparar la imagen según sea URL o archivo local
         if is_url(file_path):
             # Validate URL points to an image
-            is_valid, is_pdf, url_error = is_valid_url(file_path)
+            is_valid, is_pdf, url_error = is_valid_url(file_path, timeout=timeout)
             if not is_valid:
                 error_msg = f"ERROR: Invalid image URL - {url_error}"
                 print(error_msg)
@@ -259,7 +263,8 @@ def process_file(model, file_path, result_var, message=None, temperature=0.7, Se
                 completion = client.chat.completions.create(
                     model=model,
                     messages=messages,
-                    temperature=temperature
+                    temperature=temperature,
+                    timeout=timeout
                 )
             except Exception as complex_error:
                 if "message[0].content must be a string" in str(complex_error):
@@ -274,7 +279,8 @@ def process_file(model, file_path, result_var, message=None, temperature=0.7, Se
                     completion = client.chat.completions.create(
                         model=model,
                         messages=messages,
-                        temperature=temperature
+                        temperature=temperature,
+                        timeout=timeout
                     )
                 else:
                     # If it's a different error, raise it

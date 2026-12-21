@@ -1,6 +1,6 @@
 {
   "name": "GroqAI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Pedro Dresch",
   "license": "MIT",
   "description": "Module to interact with Groq AI models from Rocketbot.",
@@ -71,6 +71,48 @@
           {
             "type": "input",
             "placeholder": {
+                "es": "5",
+                "en": "5",
+                "pr": "5"
+            },
+            "title": {
+                "es": "Tiempo para conectar (seg):",
+                "en": "Connection timeout (sec):",
+                "pr": "Tempo para conectar (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos para establecer la conexión con Groq AI. Por defecto 5.",
+                "en": "Maximum seconds to establish the connection with Groq AI. Default 5.",
+                "pr": "Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5."
+            },
+            "id": "connect_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+            },
+            "id": "read_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
               "es": "resultadoGroqAi",
               "en": "GroqAiResult",
               "pr": "resultadoGroqAi"
@@ -131,6 +173,48 @@
       "form": {
         "css": "modal-lg",
         "inputs": [
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "5",
+                "en": "5",
+                "pr": "5"
+            },
+            "title": {
+                "es": "Tiempo para conectar (seg):",
+                "en": "Connection timeout (sec):",
+                "pr": "Tempo para conectar (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos para establecer la conexión con Groq AI. Por defecto 5.",
+                "en": "Maximum seconds to establish the connection with Groq AI. Default 5.",
+                "pr": "Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5."
+            },
+            "id": "connect_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+            },
+            "id": "read_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
           {
             "type": "input",
             "placeholder": {
@@ -322,6 +406,48 @@
           {
             "type": "input",
             "placeholder": {
+                "es": "5",
+                "en": "5",
+                "pr": "5"
+            },
+            "title": {
+                "es": "Tiempo para conectar (seg):",
+                "en": "Connection timeout (sec):",
+                "pr": "Tempo para conectar (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos para establecer la conexión con Groq AI. Por defecto 5.",
+                "en": "Maximum seconds to establish the connection with Groq AI. Default 5.",
+                "pr": "Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5."
+            },
+            "id": "connect_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+            },
+            "id": "read_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
               "es": "resultadoTexto",
               "en": "textResult",
               "pr": "resultadoTexto"
@@ -468,6 +594,48 @@
               "pr": "Valor entre 0 e 2. Valores mais baixos são mais precisos, valores mais altos são mais criativos. Padrão: 0.7"
             },
             "id": "temperature",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "5",
+                "en": "5",
+                "pr": "5"
+            },
+            "title": {
+                "es": "Tiempo para conectar (seg):",
+                "en": "Connection timeout (sec):",
+                "pr": "Tempo para conectar (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos para establecer la conexión con Groq AI. Por defecto 5.",
+                "en": "Maximum seconds to establish the connection with Groq AI. Default 5.",
+                "pr": "Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5."
+            },
+            "id": "connect_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+            },
+            "id": "read_timeout",
             "css": "col-md-6",
             "required": false
           },
@@ -625,6 +793,48 @@
             },
             "css": "col-md-6",
             "remove_vars": true,
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "5",
+                "en": "5",
+                "pr": "5"
+            },
+            "title": {
+                "es": "Tiempo para conectar (seg):",
+                "en": "Connection timeout (sec):",
+                "pr": "Tempo para conectar (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos para establecer la conexión con Groq AI. Por defecto 5.",
+                "en": "Maximum seconds to establish the connection with Groq AI. Default 5.",
+                "pr": "Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5."
+            },
+            "id": "connect_timeout",
+            "css": "col-md-6",
+            "required": false
+          },
+          {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo máximo de respuesta (seg):",
+                "en": "Response timeout (sec):",
+                "pr": "Tempo máximo de resposta (seg):"
+            },
+            "description": {
+                "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+            },
+            "id": "read_timeout",
+            "css": "col-md-6",
             "required": false
           },
           {
