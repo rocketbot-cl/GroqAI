@@ -40,6 +40,8 @@ Estabelece conexão com Groq AI
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |API Key|Sua chave de API do Groq AI|gsk_abc123...|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5.|5|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Atribuir à variável|Nome da variável para armazenar a conexão|resultadoGroqAi|
 
 ### Obter Modelos
@@ -47,6 +49,8 @@ Estabelece conexão com Groq AI
 Recupera os modelos disponíveis do GroqAI
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5.|5|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Atribuir à variável|Nome da variável para armazenar a lista de modelos|resultadoModelos|
 
 ### Gerar Texto
@@ -59,6 +63,8 @@ Gera texto usando o GroqAI
 |Temperatura (opcional)|Controla a aleatoriedade da geração de texto (0.0 a 2)|0.8|
 |Máximo de tokens (opcional)|Número máximo de tokens a serem gerados|100|
 |Sequência de parada (opcional)|Sequência opcional para parar a geração de texto|ferramenta RPA|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5.|5|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Atribuir à variável|Nome da variável para armazenar o texto gerado|resultadoTexto|
 
 ### OCR para Imagem
@@ -70,6 +76,8 @@ Processa uma imagem com o OCR do GroqAI
 |Arquivo ou URL|Permite fazer o upload de um arquivo local ou entrar uma url para um arquivo online|Caminho ou URL do arquivo|
 |Mensagem (opcional)|Instrução personalizada para o modelo sobre o que procurar ou extrair da imagem|Por favor, descreva o que você vê nesta imagem.|
 |Temperatura (opcional)|Valor entre 0 e 2. Valores mais baixos são mais precisos, valores mais altos são mais criativos. Padrão 0.7|0.7|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5.|5|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Atribuir à variável|Nome da variável para armazenar o resultado do OCR|resultadoOCR|
 
 ### Transcrição de Áudio
@@ -81,4 +89,6 @@ Transcreve arquivos de áudio usando o serviço Speech-to-Text do GroqAI
 |Arquivo ou URL|Caminho do arquivo de áudio ou URL (formatos flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm)|Selecione um arquivo ou cole uma URL|
 |Idioma (opcional)|Código ISO-639-1 do idioma (ex pt, en, es, pr)|es, en, pt, pr|
 |Temperatura (opcional)|Valor entre 0 e 1 (padrão 0)|0.2|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Groq AI. Padrão 5.|5|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Atribuir à variável|Nome da variável onde será salva a transcrição|transcription|

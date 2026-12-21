@@ -1,5 +1,5 @@
 from groq import Groq  # type: ignore
-from groq_client import set_client  # Import function to set client
+from groq_client import set_client, TIMEOUT  # Import function to set client and default timeout
 import traceback  # Para capturar el trace completo del error
 
 # Global variable to store connection
@@ -12,7 +12,7 @@ except NameError:
     mod_model_groq = None
 
 
-def connect_to_groq(api_key, result_var, SetVar, PrintException):
+def connect_to_groq(api_key, result_var, SetVar, PrintException, timeout=TIMEOUT):
     """
     Conectar a Groq AI usando el SDK oficial y almacenar la conexión globalmente.
 
@@ -20,6 +20,7 @@ def connect_to_groq(api_key, result_var, SetVar, PrintException):
     :param result_var: Nombre de la variable para almacenar el resultado.
     :param SetVar: Función para establecer variables en Rocketbot.
     :param PrintException: Función para imprimir excepciones en Rocketbot.
+    :param timeout: Tiempo de timeout para los request hacia Grok.
     """
     global mod_model_groq
 
@@ -54,7 +55,7 @@ def connect_to_groq(api_key, result_var, SetVar, PrintException):
         try:
             # print("\nListando modelos disponibles...")
             # Obtener la lista de modelos
-            models_response = client.models.list()
+            models_response = client.models.list(timeout=timeout)
             
             # Extraer y mostrar los modelos disponibles
             # print("\nModelos disponibles:")

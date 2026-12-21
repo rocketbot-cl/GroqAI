@@ -1,4 +1,4 @@
-from groq_client import get_client
+from groq_client import get_client, TIMEOUT  # Import function to get client and default timeout
 import traceback
 import os
 
@@ -14,7 +14,8 @@ def process_file(
     temperature=0,
     timestamp_granularities=None,
     SetVar=None,
-    PrintException=None
+    PrintException=None, 
+    timeout=TIMEOUT
 ):
     """
     Procesa un archivo de audio usando el servicio de transcripción de Groq AI.
@@ -29,6 +30,7 @@ def process_file(
         timestamp_granularities (list, optional): ["word"] y/o ["segment"]
         SetVar: Función para establecer variables en Rocketbot
         PrintException: Función para imprimir excepciones en Rocketbot
+        :param timeout: Tiempo de timeout para los request hacia Grok.
     """
     try:
         print("\n=== Processing audio with Groq AI ===")
@@ -59,7 +61,8 @@ def process_file(
         request_params = {
             "model": model,
             "response_format": "text",  # Always text
-            "temperature": temperature
+            "temperature": temperature,
+            "timeout": timeout
         }
 
         # Agregar parámetros opcionales si se proporcionan

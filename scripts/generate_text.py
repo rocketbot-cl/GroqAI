@@ -1,9 +1,8 @@
-from groq_client import get_client  # Import function to get client
+from groq_client import get_client, TIMEOUT  # Import function to get client and default timeout
 import traceback  # For capturing error traces
 from groq._exceptions import BadRequestError  #type: ignore
 
-
-def generate_text(prompt, model, result_var, temperature, max_tokens, stop_sequence, SetVar, PrintException):
+def generate_text(prompt, model, result_var, temperature, max_tokens, stop_sequence, SetVar, PrintException, timeout=TIMEOUT):
     """
     Genera texto usando el cliente de Groq AI y asigna el resultado a la variable especificada.
 
@@ -15,6 +14,7 @@ def generate_text(prompt, model, result_var, temperature, max_tokens, stop_seque
     :param stop_sequence: Secuencia opcional para detener la generación.
     :param SetVar: Función para establecer variables en Rocketbot.
     :param PrintException: Función para imprimir excepciones en Rocketbot.
+    :param timeout: Tiempo de timeout para los request hacia Grok.
     """
     try:
         print("\n=== Generating text with Groq AI ===")
@@ -69,7 +69,8 @@ def generate_text(prompt, model, result_var, temperature, max_tokens, stop_seque
                 model=model,
                 temperature=temp,
                 max_completion_tokens=max_tok,
-                stop=stop
+                stop=stop,
+                timeout=timeout
             )
         except BadRequestError as e:
             error_str = str(e)

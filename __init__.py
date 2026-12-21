@@ -40,16 +40,37 @@ from ocr_document import process_file as process_image  # type: ignore
 from generate_text import generate_text  # type: ignore
 from get_models import get_models  # type: ignore
 from conect_groq import connect_to_groq  # type: ignore
+from groq_client import DEFAULT_TIMEOUT, DEFAULT_CONNECT_TIMEOUT # type: ignore
+from httpx import Timeout
+
+
+def to_seconds(timeout_value, default):
+    timeout = default
+    if timeout_value not in (None, ""):
+        try:
+            timeout = float(timeout_value)
+        except ValueError:
+            raise Exception("The timeout must be a number in seconds")
+        if timeout <= 0:
+            raise Exception("The Timeout must be greater than 0")
+
+    return timeout
 
 try:
     if module == "connect":
         api_key = GetParams("api_key")
         result_var = GetParams("result_var")
-        connect_to_groq(api_key, result_var, SetVar, PrintException)
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
+        connect_to_groq(api_key, result_var, SetVar, PrintException, timeout=timeout)
 
     elif module == "get_models":
         result_var = GetParams("result_var")
-        get_models(result_var, SetVar, PrintException)
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
+        get_models(result_var, SetVar, PrintException, timeout=timeout)
 
     elif module == "generate_text":
         prompt = GetParams("prompt")
@@ -63,6 +84,10 @@ try:
         max_completion_tokens = GetParams("max_tokens")
         stop_sequence = GetParams("stop_sequence")
 
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
+
         generate_text(
             prompt=prompt,
             model=model,
@@ -72,7 +97,8 @@ try:
             max_tokens=max_completion_tokens,
             stop_sequence=stop_sequence,
             SetVar=SetVar,
-            PrintException=PrintException
+            PrintException=PrintException,
+            timeout=timeout
         )
 
     elif module == "ocr_document":
@@ -88,6 +114,10 @@ try:
                 temperature = float(temperature)
             except ValueError:
                 temperature = 0.7  # Valor por defecto si no es un número válido
+        
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
         process_image(
             model=model,
@@ -96,7 +126,8 @@ try:
             message=message if message else "Por favor, describe lo que ves en esta imagen.",
             temperature=temperature if temperature is not None else 0.7,
             SetVar=SetVar,
-            PrintException=PrintException
+            PrintException=PrintException,
+            timeout=timeout
         )
 
     elif module == "audio_transcribe":
@@ -113,6 +144,10 @@ try:
                 temperature = float(temperature)
             except ValueError:
                 temperature = 0  # Valor por defecto si no es un número válido
+        
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
         process_audio(
             model=model,
@@ -123,7 +158,8 @@ try:
             temperature=temperature if temperature is not None else 0,
             timestamp_granularities=None,
             SetVar=SetVar,
-            PrintException=PrintException
+            PrintException=PrintException,
+            timeout=timeout
         )
 
     else:

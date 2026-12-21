@@ -40,6 +40,8 @@ Establish connection to Groq AI
 |Parameters|Description|example|
 | --- | --- | --- |
 |API Key|Your Groq AI API key|gsk_abc123...|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Groq AI. Default 5.|5|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign to variable|Variable name to store the connection|GroqAiResult|
 
 ### Get Models
@@ -47,6 +49,8 @@ Establish connection to Groq AI
 Retrieve available models from GroqAI
 |Parameters|Description|example|
 | --- | --- | --- |
+|Connection timeout (sec)|Maximum seconds to establish the connection with Groq AI. Default 5.|5|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign to variable|Variable name to store the list of models|modelsResult|
 
 ### Generate Text
@@ -59,6 +63,8 @@ Generate text using GroqAI
 |Temperature (optional)|Controls the randomness of text generation (0.0 a 2)|0.8|
 |Maximum tokens (optional)|Maximum number of tokens to generate|100|
 |Stop sequence (optional)|Optional sequence to stop text generation|RPA tool|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Groq AI. Default 5.|5|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign to variable|Variable name to store the generated text|textResult|
 
 ### OCR to Image
@@ -70,6 +76,8 @@ Process an image with GroqAI OCR
 |File or URL|Allows uploading a local file or entering a url to an online file|Path or URL of the file|
 |Message (optional)|Custom instruction for the model about what to look for or extract from the image|Please describe what you see in this image.|
 |Temperature (optional)|Value between 0 and 2. Lower values are more precise, higher values are more creative. Default 0.7|0.7|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Groq AI. Default 5.|5|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign to variable|Variable name to store the OCR result|ocrResult|
 
 ### Audio Transcription
@@ -81,4 +89,6 @@ Transcribe audio files using GroqAI Speech-to-Text
 |File or URL|Audio file path or URL (formats flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm)|Select a file or paste a URL|
 |Language (optional)|ISO-639-1 language code (e.g. en, es, pt, pr)|es, en, pt, pr|
 |Temperature (optional)|Value between 0 and 1 (default 0)|0.2|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Groq AI. Default 5.|5|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign to variable|Variable name to store the transcription|transcription|
